@@ -3,7 +3,6 @@
 /**
  * JpegTest.php
  *
- * @since     2026-04-19
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Jpeg class test
  *
- * @since     2026-04-19
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

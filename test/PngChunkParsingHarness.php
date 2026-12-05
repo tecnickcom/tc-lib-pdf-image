@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PngChunkParsingHarness.php
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ namespace Test;
 /**
  * Png subclass exposing the protected chunk parsing methods to the tests
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

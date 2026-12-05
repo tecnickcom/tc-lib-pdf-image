@@ -3,7 +3,6 @@
 /**
  * ImportTest.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 /**
  * Import class test
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * ImportOutputPngEdgeCasesTest.php
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ require_once __DIR__ . '/PngChunkParsingHarness.php';
 /**
  * Import, output and PNG chunk parsing edge cases test
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

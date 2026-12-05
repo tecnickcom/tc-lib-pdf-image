@@ -3,7 +3,6 @@
 /**
  * OutputTest.php
  *
- * @since     2026-04-19
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 /**
  * Output class test
  *
- * @since     2026-04-19
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

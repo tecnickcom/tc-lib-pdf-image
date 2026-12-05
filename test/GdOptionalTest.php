@@ -3,7 +3,6 @@
 /**
  * GdOptionalTest.php
  *
- * @since     2026-10-09
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Image import without the gd extension
  *
- * @since     2026-10-09
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

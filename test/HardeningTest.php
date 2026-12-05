@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * HardeningTest.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 /**
  * Malformed input and PDF object structure test
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

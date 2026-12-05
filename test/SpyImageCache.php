@@ -3,7 +3,6 @@
 /**
  * SpyImageCache.php
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ use Com\Tecnick\Pdf\Image\ImageCacheInterface;
 /**
  * In-memory ImageCacheInterface implementation that records the access
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

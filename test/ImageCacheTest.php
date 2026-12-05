@@ -3,7 +3,6 @@
 /**
  * ImageCacheTest.php
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 /**
  * External image cache test
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
