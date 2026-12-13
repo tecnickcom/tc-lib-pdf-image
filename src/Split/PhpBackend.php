@@ -150,7 +150,7 @@ final class PhpBackend implements BackendInterface
             }
         }
 
-        if ($img['channels'] === 0 || $idat === '' || ($img['ctype'] === 3 && $img['pal'] === '')) {
+        if ($img['channels'] === 0 || $idat === '' || $img['ctype'] === 3 && $img['pal'] === '') {
             throw new ImageException('Invalid PNG image: missing chunks');
         }
 
@@ -360,7 +360,7 @@ final class PhpBackend implements BackendInterface
     {
         $dleft = \abs($up - $upleft);
         $dup = \abs($left - $upleft);
-        $dupleft = \abs(($left + $up) - (2 * $upleft));
+        $dupleft = \abs($left + $up - (2 * $upleft));
         if ($dleft <= $dup && $dleft <= $dupleft) {
             return $left;
         }

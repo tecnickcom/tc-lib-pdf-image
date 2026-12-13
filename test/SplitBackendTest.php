@@ -186,10 +186,16 @@ class SplitBackendTest extends TestUtil
     public static function invalidPngProvider(): array
     {
         $sig = "\x89PNG\r\n\x1a\n";
-        $hdr = static fn(int $bits, int $ctype, int $interlace = 0): string => self::chunk(
-            'IHDR',
-            \pack('NNCCCCC', 2, 1, $bits, $ctype, 0, 0, $interlace),
-        );
+        $hdr = static fn(int $bits, int $ctype, int $interlace = 0): string => self::chunk('IHDR', \pack(
+            'NNCCCCC',
+            2,
+            1,
+            $bits,
+            $ctype,
+            0,
+            0,
+            $interlace,
+        ));
         $end = self::chunk('IEND', '');
         $idat = self::chunk('IDAT', (string) \gzcompress(\str_repeat("\x00", 9)));
 
@@ -204,7 +210,9 @@ class SplitBackendTest extends TestUtil
             'missing data' => [$sig . $hdr(8, 6) . $end],
             'corrupted data' => [$sig . $hdr(8, 6) . self::chunk('IDAT', 'not-zlib') . $end],
             'short data' => [$sig . $hdr(8, 6) . self::chunk('IDAT', (string) \gzcompress("\x00\x01")) . $end],
-            'filter type' => [$sig . $hdr(8, 6) . self::chunk('IDAT', (string) \gzcompress("\x05" . \str_repeat("\x00", 8))) . $end],
+            'filter type' => [
+                $sig . $hdr(8, 6) . self::chunk('IDAT', (string) \gzcompress("\x05" . \str_repeat("\x00", 8))) . $end,
+            ],
         ];
     }
 
@@ -510,7 +518,13 @@ class SplitBackendTest extends TestUtil
     protected function getFixture(string $name): string
     {
         return match ($name) {
-            'rgba8' => $this->getPng(16, 16, 8, 6, $this->getSamples(256, static fn(int $pix): string => "\xc8\x64\x32" . \chr($pix))),
+            'rgba8' => $this->getPng(
+                16,
+                16,
+                8,
+                6,
+                $this->getSamples(256, static fn(int $pix): string => "\xc8\x64\x32" . \chr($pix)),
+            ),
             'rgba16' => $this->getPng(16, 16, 16, 6, $this->getSamples(256, static fn(int $pix): string => \pack(
                 'n4',
                 ($pix * 257) ^ 0x5A5A,
@@ -518,15 +532,46 @@ class SplitBackendTest extends TestUtil
                 65535 - ($pix * 131),
                 ($pix * 256) + ($pix % 7),
             ))),
-            'ga8' => $this->getPng(16, 16, 8, 4, $this->getSamples(256, static fn(int $pix): string => \chr(($pix * 37) & 0xFF) . \chr($pix))),
+            'ga8' => $this->getPng(
+                16,
+                16,
+                8,
+                4,
+                $this->getSamples(256, static fn(int $pix): string => \chr(($pix * 37) & 0xFF) . \chr($pix)),
+            ),
             'ga16' => $this->getPng(16, 16, 16, 4, $this->getSamples(256, static fn(int $pix): string => \pack(
                 'n2',
                 $pix * 211,
                 ($pix * 256) + 255,
             ))),
-            'pal2' => $this->getPng(9, 3, 2, 3, "\x1b\xe4\x40\x6c\x93\x80\xb1\xc6\x00", "\xff\x00\x00\x00\xff\x00\x00\x00\xff\x10\x20\x30", "\x00\x80\xff\x01"),
-            'pal8' => $this->getPng(16, 16, 8, 3, $this->getSamples(256, static fn(int $pix): string => \chr($pix % 6)), "\xff\x00\x00\x00\xff\x00\x00\x00\xff\x10\x20\x30\x40\x50\x60\x70\x80\x90", "\x00\x01\x80\xff\x10"),
-            'pal8flat' => $this->getPng(16, 16, 8, 3, $this->getSamples(256, static fn(int $pix): string => \chr($pix % 6)), "\xff\x00\x00\x00\xff\x00\x00\x00\xff\x10\x20\x30\x40\x50\x60\x70\x80\x90", "\x00\x01\x80\xff\x10", false),
+            'pal2' => $this->getPng(
+                9,
+                3,
+                2,
+                3,
+                "\x1b\xe4\x40\x6c\x93\x80\xb1\xc6\x00",
+                "\xff\x00\x00\x00\xff\x00\x00\x00\xff\x10\x20\x30",
+                "\x00\x80\xff\x01",
+            ),
+            'pal8' => $this->getPng(
+                16,
+                16,
+                8,
+                3,
+                $this->getSamples(256, static fn(int $pix): string => \chr($pix % 6)),
+                "\xff\x00\x00\x00\xff\x00\x00\x00\xff\x10\x20\x30\x40\x50\x60\x70\x80\x90",
+                "\x00\x01\x80\xff\x10",
+            ),
+            'pal8flat' => $this->getPng(
+                16,
+                16,
+                8,
+                3,
+                $this->getSamples(256, static fn(int $pix): string => \chr($pix % 6)),
+                "\xff\x00\x00\x00\xff\x00\x00\x00\xff\x10\x20\x30\x40\x50\x60\x70\x80\x90",
+                "\x00\x01\x80\xff\x10",
+                false,
+            ),
             default => (string) \file_get_contents(__DIR__ . '/images/200x100_RGBALPHA.png'),
         };
     }
@@ -610,7 +655,7 @@ class SplitBackendTest extends TestUtil
      */
     protected function getPaeth(int $left, int $up, int $upleft): int
     {
-        $est = ($left + $up) - $upleft;
+        $est = $left + $up - $upleft;
         $dleft = \abs($est - $left);
         $dup = \abs($est - $up);
         $dupleft = \abs($est - $upleft);
