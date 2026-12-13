@@ -83,7 +83,6 @@ class GdOptionalTest extends TestUtil
     public static function conversionProvider(): array
     {
         return [
-            'alpha channel' => ['200x100_RGBALPHA.png', null, null, 'split its alpha channel'],
             'resize' => ['200x100_RGB.png', 100, 50, 'resize or re-encode it'],
         ];
     }

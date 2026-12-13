@@ -143,26 +143,6 @@ class ImportOutputPngEdgeCasesTest extends TestUtil
     }
 
     /**
-     * @throws \Com\Tecnick\Pdf\Image\Exception
-     * @throws \Com\Tecnick\File\Exception
-     */
-    public function testGetAlphaChannelRawDataRejectsInvalidRawImage(): void
-    {
-        $this->bcExpectException(\Com\Tecnick\Pdf\Image\Exception::class);
-
-        $import = $this->getImportHarness();
-        $data = $this->getBaseData();
-        $data['raw'] = 'not-image-binary';
-
-        \set_error_handler(static fn(): bool => true);
-        try {
-            $import->callGetAlphaChannelRawData($data);
-        } finally {
-            \restore_error_handler();
-        }
-    }
-
-    /**
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception
      * @throws \Com\Tecnick\File\Exception
      */

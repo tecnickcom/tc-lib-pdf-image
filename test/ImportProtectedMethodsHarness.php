@@ -63,18 +63,6 @@ class ImportProtectedMethodsHarness extends \Com\Tecnick\Pdf\Image\Import
     }
 
     /**
-     * @param ImageBaseData $data
-     *
-     * @return ImageRawData
-     *
-     * @throws \Com\Tecnick\Pdf\Image\Exception
-     */
-    public function callGetAlphaChannelRawData(array $data): array
-    {
-        return $this->getAlphaChannelRawData($data);
-    }
-
-    /**
      * @param ImageRef $img
      * @param ImageRawData $data
      *

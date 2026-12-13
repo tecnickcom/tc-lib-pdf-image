@@ -689,14 +689,14 @@ class HardeningTest extends TestUtil
     }
 
     /**
-     * An indexed palette holding partially opaque entries is split into a
-     * plain image plus a soft mask.
+     * An 8-bit palette with partially opaque entries and unfiltered rows keeps
+     * its indices as the plain image and gets a soft mask; the fully transparent
+     * entry becomes black.
      *
      * @throws \Com\Tecnick\File\Exception
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception
      * @throws \Com\Tecnick\Pdf\Image\Exception
      */
-    #[RequiresPhpExtension('gd')]
     public function testIndexedPartialTransparencyBecomesASoftMask(): void
     {
         $png = $this->getIndexedPng("\xff\x00\x80\x40");
@@ -707,11 +707,17 @@ class HardeningTest extends TestUtil
         $data = $import->getImageDataByKey($import->getKey('@' . $png));
 
         $this->assertTrue($data['splitalpha']);
+        $this->assertSame('Indexed', $data['plain']['colspace'] ?? '');
+        $this->assertSame("\xff\x00\x00\x00\x00\x00\x00\x00\xff\xff\xff\xff", $data['plain']['pal'] ?? '');
+        $this->assertSame([], $data['plain']['trns'] ?? [null]);
         $this->assertSame('DeviceGray', $data['mask']['colspace'] ?? '');
+        $this->assertSame('', $data['mask']['parms'] ?? 'unset');
+        $this->assertSame("\xff\x00\x38\x0c", \gzuncompress($data['mask']['data'] ?? ''));
 
         $out = $import->getOutImagesBlock(1);
         $this->assertStringContainsString('/SMask', $out);
-        $this->assertStringNotContainsString('/Indexed', $out);
+        $this->assertStringContainsString('/Indexed', $out);
+        $this->assertStringNotContainsString('/Mask [', $out);
     }
 
     /**
@@ -737,28 +743,31 @@ class HardeningTest extends TestUtil
     }
 
     /**
-     * The palette, transparency and decode parameters of a discarded parse do
-     * not reach the sub-images of the re-encoded image.
+     * A palette with partially opaque entries and filtered rows is split by a
+     * backend: the plain image is RGB and neither sub-image keeps the palette,
+     * the transparency or the decode parameters of the source.
      *
      * @throws \Com\Tecnick\File\Exception
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception
      * @throws \Com\Tecnick\Pdf\Image\Exception
      */
-    #[RequiresPhpExtension('gd')]
-    public function testReparsedImageDoesNotInheritTheDiscardedTransparency(): void
+    public function testFilteredPaletteSplitKeepsNoSourceTransparency(): void
     {
-        $png = $this->getIndexedPng("\xff\x00\x80\x40");
+        $png = $this->getIndexedPng("\xff\x00\x80\x40", "\x01\x00\x01\x01\x01");
 
         $import = $this->getTestObject();
         $import->add('@' . $png);
 
         $data = $import->getImageDataByKey($import->getKey('@' . $png));
 
+        $this->assertSame('DeviceRGB', $data['plain']['colspace'] ?? '');
         $this->assertSame([], $data['plain']['trns'] ?? [null]);
         $this->assertSame([], $data['mask']['trns'] ?? [null]);
         $this->assertSame('', $data['plain']['pal'] ?? 'unset');
+        $this->assertSame('', $data['mask']['pal'] ?? 'unset');
         $this->assertStringContainsString('/Colors 3', $data['plain']['parms'] ?? '');
-        $this->assertStringNotContainsString('/Mask', $import->getOutImagesBlock(1));
+        $this->assertSame("\xff\x00\x38\x0c", \gzuncompress($data['mask']['data'] ?? ''));
+        $this->assertStringNotContainsString('/Mask [', $import->getOutImagesBlock(1));
     }
 
     /**
@@ -829,17 +838,17 @@ class HardeningTest extends TestUtil
     }
 
     /**
-     * Build a 4x1 indexed PNG with a four-colour palette and the given tRNS
-     * alpha bytes.
+     * Build a 4x1 indexed PNG with a four-colour palette, the given tRNS
+     * alpha bytes and the given row (filter type byte and samples).
      */
-    protected function getIndexedPng(string $trns): string
+    protected function getIndexedPng(string $trns, string $rows = "\x00\x00\x01\x02\x03"): string
     {
         return (
             "\x89PNG\r\n\x1a\n"
             . $this->makeChunk('IHDR', \pack('NN', 4, 1) . \chr(8) . \chr(3) . "\x00\x00\x00")
             . $this->makeChunk('PLTE', "\xff\x00\x00\x00\xff\x00\x00\x00\xff\xff\xff\xff")
             . $this->makeChunk('tRNS', $trns)
-            . $this->makeChunk('IDAT', (string) \gzcompress("\x00\x00\x01\x02\x03", 9))
+            . $this->makeChunk('IDAT', (string) \gzcompress($rows, 9))
             . $this->makeChunk('IEND', '')
         );
     }
