@@ -141,23 +141,25 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
     /**
      * Image types re-encoded to PNG instead of JPEG: lossless formats and
      * formats that can carry an alpha channel.
+     * Values are literal because IMAGETYPE_SWC is defined only when PHP is
+     * built with static zlib.
      *
      * @var array<int>
      */
     protected const LOSSLESS = [
-        IMAGETYPE_GIF, // 1
-        IMAGETYPE_PNG, // 3
-        IMAGETYPE_PSD, // 5
-        IMAGETYPE_BMP, // 6
-        IMAGETYPE_WBMP, // 15
-        IMAGETYPE_XBM, // 16
-        IMAGETYPE_TIFF_II, // 7
-        IMAGETYPE_TIFF_MM, // 8
-        IMAGETYPE_IFF, // 14
-        IMAGETYPE_SWC, // 13
-        IMAGETYPE_ICO, // 17
-        IMAGETYPE_WEBP, // 18
-        IMAGETYPE_AVIF, // 19
+        1, // IMAGETYPE_GIF
+        3, // IMAGETYPE_PNG
+        5, // IMAGETYPE_PSD
+        6, // IMAGETYPE_BMP
+        7, // IMAGETYPE_TIFF_II
+        8, // IMAGETYPE_TIFF_MM
+        13, // IMAGETYPE_SWC
+        14, // IMAGETYPE_IFF
+        15, // IMAGETYPE_WBMP
+        16, // IMAGETYPE_XBM
+        17, // IMAGETYPE_ICO
+        18, // IMAGETYPE_WEBP
+        19, // IMAGETYPE_AVIF
     ];
 
     /**
