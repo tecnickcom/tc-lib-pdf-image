@@ -28,8 +28,8 @@
   "require": {
     "php": "^8.2",
     "ext-zlib": "*",
-    "tecnickcom/tc-lib-file": "~3.9.17",
-    "tecnickcom/tc-lib-pdf-encrypt": "~2.12.8"
+    "tecnickcom/tc-lib-file": "~3.9.18",
+    "tecnickcom/tc-lib-pdf-encrypt": "~2.12.9"
   },
   "suggest": {
     "ext-gd": "Required to import the images that need a conversion: resizing, interlaced PNG images, and the formats other than JPEG and PNG; also splits the alpha channel",
