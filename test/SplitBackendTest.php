@@ -442,8 +442,8 @@ class SplitBackendTest extends TestUtil
         $this->assertArrayNotHasKey('plain', $data);
         $mask = $data['mask'] ?? [];
         $this->assertTrue($mask['ismask'] ?? false);
-        $this->assertSame('Indexed', $mask['colspace'] ?? '');
-        $this->assertSame([], $mask['trns'] ?? [null]);
+        $this->assertSame('Indexed', $mask['colspace']);
+        $this->assertSame([], $mask['trns']);
     }
 
     /**
