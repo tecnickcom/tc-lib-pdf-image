@@ -232,6 +232,7 @@ class HardeningTest extends TestUtil
             /**
              * @return ImageRawData|null
              */
+            #[\Override]
             public function get(string $key): ?array
             {
                 /** @var ImageRawData */
@@ -241,6 +242,7 @@ class HardeningTest extends TestUtil
             /**
              * @param ImageRawData $data
              */
+            #[\Override]
             public function set(string $key, array $data): void {}
         };
 
@@ -269,6 +271,7 @@ class HardeningTest extends TestUtil
              *
              * @throws \RuntimeException Always, to simulate a backend failure.
              */
+            #[\Override]
             public function get(string $key): ?array
             {
                 throw new \RuntimeException('backend down');
@@ -279,6 +282,7 @@ class HardeningTest extends TestUtil
              *
              * @throws \RuntimeException Always, to simulate a backend failure.
              */
+            #[\Override]
             public function set(string $key, array $data): void
             {
                 throw new \RuntimeException('backend down');

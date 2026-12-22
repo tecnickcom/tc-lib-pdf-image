@@ -58,6 +58,7 @@ class SpyImageCache implements ImageCacheInterface
     /**
      * @return ImageRawData|null
      */
+    #[\Override]
     public function get(string $key): ?array
     {
         ++$this->getCount;
@@ -82,6 +83,7 @@ class SpyImageCache implements ImageCacheInterface
     /**
      * @param ImageRawData $data
      */
+    #[\Override]
     public function set(string $key, array $data): void
     {
         ++$this->setCount;

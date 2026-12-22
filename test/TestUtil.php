@@ -42,11 +42,13 @@ class TestUtil extends TestCase
         return new class extends \Com\Tecnick\Pdf\Encrypt\Encrypt {
             public function __construct() {}
 
+            #[\Override]
             public function encryptString(string $str, int $objnum = 0, int $gennum = 0): string
             {
                 return $str;
             }
 
+            #[\Override]
             public function escapeDataString(string $str, int $objnum = 0, int $gennum = 0): string
             {
                 return '(' . $str . ')';
