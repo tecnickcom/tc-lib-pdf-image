@@ -17,9 +17,9 @@ BuildArch: noarch
 Requires:  php(language) >= 8.3.0
 Requires:  php-zlib
 Requires:  php-composer(%{c_vendor}/tc-lib-file) < 4.0.0
-Requires:  php-composer(%{c_vendor}/tc-lib-file) >= 3.10.0
+Requires:  php-composer(%{c_vendor}/tc-lib-file) >= 3.10.2
 Requires:  php-composer(%{c_vendor}/tc-lib-pdf-encrypt) < 3.0.0
-Requires:  php-composer(%{c_vendor}/tc-lib-pdf-encrypt) >= 2.13.0
+Requires:  php-composer(%{c_vendor}/tc-lib-pdf-encrypt) >= 2.13.1
 
 Recommends: php-gd
 
